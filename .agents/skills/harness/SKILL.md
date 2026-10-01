@@ -18,7 +18,7 @@ Product loop for features, bugs, and new repos. Gates are blocking. No implement
 | design | continue `brainstorming` (use `agents/designer.md`) | Architecture — **first files allowed after this** |
 | ledger | `changes-ledger` | — |
 | slices | `vertical-slice` | Slice list + `pr_policy` |
-| each slice | `implement-slice` then `review-slice` | Review accepted |
+| each slice | `implement-slice` (with `ponytail`) then `review-slice` (with `ponytail-review`) | Review accepted |
 | new repo | `new-repo` after design gate, then ledger → slices | — |
 | finish | `finishing-a-development-branch` | User picks merge/PR/keep |
 
@@ -41,3 +41,5 @@ If the host can spawn children, inject the matching file from `agents/` into the
 | "OWASP doesn't apply" | Run the checklist; skip items with a one-line reason. |
 | "I'll batch commits, it's faster" | 5–6 files or ask. `pr_policy` was already chosen. |
 | "Self-review is enough" | `review-slice` is a different role than implementer. |
+| "We'll need that abstraction later" | Climb `ponytail` first. Speculative code is skipped. |
+| "Ponytail review can wait" | `ponytail-review` is a required pass on every slice diff. |

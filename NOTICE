@@ -26,3 +26,15 @@ notice apply to the vendored skill directories listed below:
   using-git-worktrees
   dispatching-parallel-agents
   writing-skills
+
+This pack also vendors two Ponytail skills (MIT) from Ponytail v4.10.0
+(https://github.com/DietrichGebert/ponytail). Ponytail copyright:
+
+  Copyright (c) 2026 DietrichGebert
+
+The Ponytail license text is the MIT License. A copy of that license
+is included in LICENSE. The Ponytail copyright notice and permission
+notice apply to:
+
+  ponytail
+  ponytail-review

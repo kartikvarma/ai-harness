@@ -103,9 +103,9 @@ design → GATE          # no implementation files before this
 write changes/ ledger
 plan vertical slices + PR policy → GATE
 for each slice:
-    interface + tests, then implementation
+    ponytail ladder, then interface + smallest check, then implementation
     keep the build green; ~5–6 files per commit
-    review: business + OWASP web/API + docs → GATE
+    review: business + OWASP web/API + docs + ponytail-review → GATE
 finish
 ```
 
@@ -124,7 +124,7 @@ Work items are files only: `changes/changes.yml` and `changes/<id>/*.md`. No Lin
 
 ```
 AGENTS.md                 bootstrap
-.agents/skills/           harness + Superpowers skills
+.agents/skills/           harness + Superpowers + Ponytail skills
 agents/                   explorer, designer, implementer, reviewer, security-auditor
 references/               schemas and OWASP checklists
 templates/                copy-paste starters, optional hooks

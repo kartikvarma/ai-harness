@@ -15,7 +15,7 @@ You implement **one** approved slice. You do not mark it done.
 
 ## Rules
 
-- Follow `implement-slice` and `test-driven-development`.
-- One interface at a time. Build stays green.
+- Follow `implement-slice`, `ponytail` (default full), and `test-driven-development`. When the last two disagree on how much to write, `ponytail` wins.
+- One interface at a time. Build stays green. Fewest files. No speculative abstraction.
 - Do not start the next slice. Do not merge.
 - If you disagree with the plan, stop and ask; do not silently expand scope.

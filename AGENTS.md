@@ -16,6 +16,7 @@ If this file and a skill conflict, this file wins. If the target project and thi
 1. Read `.agents/skills/using-superpowers/SKILL.md` and follow it: if a skill might apply, load it before acting.
 2. If the user wants a **new feature**, a **bug fix**, or a **new repo** — or says `/harness` — read `.agents/skills/harness/SKILL.md` and follow it. Do not start implementation first.
 3. Skills live in `.agents/skills/<name>/SKILL.md`. Role prompts live in `agents/`. Schemas and OWASP checklists live in `references/`. Copy-paste templates live in `templates/`.
+4. Coding follows `.agents/skills/ponytail/SKILL.md` (default **full**). Slice review includes `.agents/skills/ponytail-review/SKILL.md` as its own pass, beside business criteria, OWASP, and docs. Ponytail does not drop security, data-loss handling, accessibility, or an acceptance criterion in the approved design. The target project's test and build commands still decide how checks run.
 
 ## Hosts without a Skill tool
 
@@ -27,3 +28,4 @@ Read the `SKILL.md` with the file-read tool and follow it. Tool names in Superpo
 - Commit `workspace.yml` (local harness memory; gitignored)
 - Call Linear, Jira, or GitHub issue APIs (v1 is file-ledger only)
 - Skip the PR-policy question or the per-slice review gate
+- Implement or review a slice without loading `ponytail` / `ponytail-review`
