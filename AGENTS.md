@@ -1,0 +1,29 @@
+# AI Harness
+
+This directory is an agent-agnostic development harness. Load it before feature work, bug fixes, or starting a new repo.
+
+## Instruction priority
+
+1. The user's explicit instructions
+2. This file and the target project's own `AGENTS.md` / `CLAUDE.md` / `GEMINI.md`
+3. Skills under `.agents/skills/`
+4. The host's default system prompt
+
+If this file and a skill conflict, this file wins. If the target project and this pack conflict on how to *build or test that project*, the target project's rules win.
+
+## Before any task
+
+1. Read `.agents/skills/using-superpowers/SKILL.md` and follow it: if a skill might apply, load it before acting.
+2. If the user wants a **new feature**, a **bug fix**, or a **new repo** — or says `/harness` — read `.agents/skills/harness/SKILL.md` and follow it. Do not start implementation first.
+3. Skills live in `.agents/skills/<name>/SKILL.md`. Role prompts live in `agents/`. Schemas and OWASP checklists live in `references/`. Copy-paste templates live in `templates/`.
+
+## Hosts without a Skill tool
+
+Read the `SKILL.md` with the file-read tool and follow it. Tool names in Superpowers skills are Claude-oriented; map them using `.agents/skills/using-superpowers/references/` when needed.
+
+## Do not
+
+- Create implementation files, `changes/`, or a new git repo before the design gate in `harness`
+- Commit `workspace.yml` (local harness memory; gitignored)
+- Call Linear, Jira, or GitHub issue APIs (v1 is file-ledger only)
+- Skip the PR-policy question or the per-slice review gate

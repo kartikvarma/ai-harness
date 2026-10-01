@@ -1,0 +1,6 @@
+workspace.yml
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

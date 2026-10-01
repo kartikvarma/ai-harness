@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'AI Harness: before feature, bug, or new-repo work, read .agents/skills/harness/SKILL.md'",
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+ai-harness
+Copyright (c) 2026 the ai-harness authors
+SPDX-License-Identifier: MIT
+
+This pack vendors Superpowers skills (MIT) from Superpowers v5.1.0
+(https://github.com/obra/superpowers). Those files live under
+`.agents/skills/` with their original names. Superpowers copyright:
+
+  Copyright (c) 2025 Jesse Vincent
+
+The Superpowers license text is the MIT License. A copy of that license
+is included in LICENSE. The Superpowers copyright notice and permission
+notice apply to the vendored skill directories listed below:
+
+  using-superpowers
+  brainstorming
+  writing-plans
+  test-driven-development
+  systematic-debugging
+  subagent-driven-development
+  executing-plans
+  verification-before-completion
+  requesting-code-review
+  receiving-code-review
+  finishing-a-development-branch
+  using-git-worktrees
+  dispatching-parallel-agents
+  writing-skills

@@ -1,0 +1,20 @@
+version: 1
+id: add-billing
+title: Add billing
+kind: feature
+status: in_progress
+pr_policy: one_slice_one_pr
+slices:
+  - id: api-invoices
+    repo: api
+    status: in_progress
+    interfaces: [InvoiceService]
+    tasks:
+      - id: t1
+        title: Invoice API contract + tests
+        status: done
+        path: changes/add-billing/t1-invoice-api.md
+      - id: t2
+        title: Implement InvoiceService
+        status: in_progress
+        path: changes/add-billing/t2-implement.md
