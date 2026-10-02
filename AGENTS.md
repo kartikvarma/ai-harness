@@ -18,6 +18,10 @@ If this file and a skill conflict, this file wins. If the target project and thi
 3. Skills live in `.agents/skills/<name>/SKILL.md`. Role prompts live in `agents/`. Schemas and OWASP checklists live in `references/`. Copy-paste templates live in `templates/`.
 4. Coding follows `.agents/skills/ponytail/SKILL.md` (default **full**). Slice review includes `.agents/skills/ponytail-review/SKILL.md` as its own pass, beside business criteria, OWASP, and docs. Ponytail does not drop security, data-loss handling, accessibility, or an acceptance criterion in the approved design. The target project's test and build commands still decide how checks run.
 
+<!-- ai-harness:start -->
+Pack-relative paths (`agents/`, `references/`, `templates/`) resolve from the harness home. In a project install, that home is the directory that contains this file. In a user install, it is the absolute path named in the host instruction block.
+<!-- ai-harness:end -->
+
 ## Hosts without a Skill tool
 
 Read the `SKILL.md` with the file-read tool and follow it. Tool names in Superpowers skills are Claude-oriented; map them using `.agents/skills/using-superpowers/references/` when needed.

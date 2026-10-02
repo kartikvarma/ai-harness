@@ -2,97 +2,41 @@
 
 Agent-agnostic skills, role prompts, and conventions for feature work, bug fixes, and new repos. Works in a single git project or a folder of sibling git repos.
 
-Drop this pack at the project root or at the parent of several repos, then start the agent in that directory. Codex, OpenCode, Grok Build, and Pi read `AGENTS.md` and `.agents/skills/` there. Claude Code needs the extra link in its section below.
-
 Vendored [Superpowers](https://github.com/obra/superpowers) v5.1.0 skills (MIT) live alongside harness-specific skills. See `NOTICE`.
 
 ## Install
 
-Copy or clone this repository to:
-
-- a **single-project** root (one `.git`), or
-- a **workspace parent** (child directories each have their own `.git`; the parent need not be a git repo)
-
-Start the agent in that directory. Codex, OpenCode, Grok Build, and Pi walk upward from the working directory and stop at a git root, so a session opened inside a child repo does not see a pack that lives in the parent.
-
-If the target already has an `AGENTS.md`, merge `templates/AGENTS.md` into it. Leave the pack's `AGENTS.md` as the only copy when the target has none.
-
-After installing, open a new session and ask for a feature, a bug fix, or a new repo. The `harness` skill is the entry point (`/harness` where the host exposes skill commands).
-
-### Claude Code
-
-Claude Code reads `CLAUDE.md` when both `CLAUDE.md` and `AGENTS.md` exist. This pack's `CLAUDE.md` is a one-line import, `@AGENTS.md`, so the bootstrap is included. If the target already has a `CLAUDE.md`, add `@AGENTS.md` to it. To load both files without the import, set Project instructions in `/config` to `claude-md-and-agents-md` (Claude Code 2.1.277 or later).
-
-Skills load from `.claude/skills/<name>/SKILL.md`. From the pack directory, link each skill once:
+From a checkout of this repo:
 
 ```bash
-mkdir -p .claude/skills
-for d in .agents/skills/*; do
-  name=$(basename "$d")
-  ln -sfn "../../.agents/skills/$name" ".claude/skills/$name"
-done
+./install.sh            # this machine, every supported host
+./install.sh update     # refresh the copy from the checkout recorded last time
+./install.sh uninstall  # remove the copy and the marked instruction blocks
+./install.sh project [dir]   # copy into one repository so a team can commit it
 ```
 
-Start with `claude` in the pack directory. `/harness` runs the loop. For every project on this machine, repeat the links under `~/.claude/skills/` and put `@AGENTS.md` in `~/.claude/CLAUDE.md` (with `AGENTS.md` beside it, or an absolute `@/path/to/ai-harness/AGENTS.md`).
+The installer copies files. It does not create symlinks, and it does not put the pack inside each project. `git pull` in the checkout does nothing to an existing install until `./install.sh update`.
 
-Optional reminder: merge `templates/hooks/hooks.json` into `.claude/settings.json`. See `templates/hooks/README.md`.
+Restart the host after install. Ask for a feature, a bug fix, or a new repo. The `harness` skill is the entry point (`/harness` where the host exposes skill commands).
 
-### Codex
+| What | Where |
+|---|---|
+| Pack home (`AGENTS.md`, `agents/`, `references/`, `templates/`) | `~/.ai-harness/` |
+| Skills for Codex, OpenCode, Grok Build, and Pi | `~/.agents/skills/<name>/` |
+| Skills for Claude Code | `~/.claude/skills/<name>/` |
+| Codex instructions | marked block in `~/.codex/AGENTS.md` |
+| OpenCode instructions | marked block in `~/.config/opencode/AGENTS.md` |
+| Pi instructions | marked block in `~/.pi/agent/AGENTS.md` |
+| Grok Build instructions | `~/.grok/rules/ai-harness.md` |
+| Claude Code instructions | marked block in `~/.claude/CLAUDE.md` |
 
-Codex reads `AGENTS.md` from the launch directory up to the git root, and `~/.codex/AGENTS.md` for every repo. Skills come from `.agents/skills/` along that same walk, and from `~/.agents/skills/` for every repo.
+Each instruction block names the harness home. When a skill mentions `agents/`, `references/`, or `templates/`, read those paths under that home. `changes/` and `workspace.yml` still belong to the project being edited.
 
-```bash
-cd /path/to/the/pack
-codex
-```
+The installer will not replace a skill directory it did not create. If a name such as `brainstorming` or `ponytail` is already in the skill folder, the run stops and lists it. Move that copy aside and run the installer again.
 
-Restart Codex after adding the files. Ask for the feature, bug fix, or new repo; Codex selects `harness` from the skill description.
+`./install.sh project` copies `agents/`, `references/`, `templates/`, and `.agents/` into the given directory, copies each skill into `.claude/skills/<name>/` as real files, and appends `templates/AGENTS.md` to an existing `AGENTS.md` when that file has no `ai-harness` marker. It does not commit. Codex, OpenCode, Grok, and Pi then see the pack because they walk up to the repo. Start them in that repo, or in its parent when the parent is the checkout that holds the pack.
 
-A user-wide install is the skills directory only. Copy or symlink `.agents/skills/*` into `~/.agents/skills/`, and copy the bootstrap to `~/.codex/AGENTS.md` when every repo should follow the loop.
-
-### OpenCode
-
-OpenCode uses `AGENTS.md` as project rules (`CLAUDE.md` is the fallback when `AGENTS.md` is absent). It loads `.agents/skills/<name>/SKILL.md` from the working directory up to the git worktree, and also `~/.agents/skills/` and `~/.config/opencode/skills/`.
-
-```bash
-cd /path/to/the/pack
-opencode
-```
-
-The `skill` tool loads `harness` when the task matches. For every project, symlink `.agents/skills/*` into `~/.agents/skills/` and put the bootstrap in `~/.config/opencode/AGENTS.md`.
-
-### Grok Build
-
-Grok loads `AGENTS.md` and `CLAUDE.md` from the working directory up to the repo root. Project skills in `.agents/skills/` load on the same walk. The first open of a folder asks for trust; `grok --trust` records it. Until the folder is trusted, project skills and project hooks stay unloaded.
-
-```bash
-cd /path/to/the/pack
-grok
-```
-
-`/skills` lists `harness`. `/harness` starts the loop.
-
-To use the skills from any directory, add the pack to `~/.grok/config.toml`:
-
-```toml
-[skills]
-paths = ["/absolute/path/to/ai-harness/.agents/skills"]
-```
-
-That path loads skills only. Copy `AGENTS.md` into the repo, or into `~/.grok/rules/harness.md`, when the bootstrap should apply outside the pack directory.
-
-Optional reminder: copy `templates/hooks/hooks.json` to `.grok/hooks/session-start.json`.
-
-### Pi
-
-Pi (the `pi` coding agent) reads `AGENTS.md` walking up from the working directory. It loads skills from `.agents/skills/` on that walk, from `.pi/skills/`, and globally from `~/.agents/skills/` and `~/.pi/agent/skills/`.
-
-```bash
-cd /path/to/the/pack
-pi
-```
-
-Invoke `/skill:harness`, or ask for a feature, bug fix, or new repo and let Pi load the skill. For every project, symlink `.agents/skills/*` into `~/.agents/skills/` and copy the bootstrap to `~/.pi/agent/AGENTS.md`.
+Optional SessionStart reminder: `templates/hooks/README.md`. The install works without it.
 
 ## Loop
 
