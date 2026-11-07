@@ -10,12 +10,13 @@ From a checkout of this repo:
 
 ```bash
 ./install.sh            # this machine, every supported host
-./install.sh update     # refresh the copy from the checkout recorded last time
+./install.sh update     # refresh an existing install from this checkout
+./install.sh --update   # same as update
 ./install.sh uninstall  # remove the copy and the marked instruction blocks
 ./install.sh project [dir]   # copy into one repository so a team can commit it
 ```
 
-The installer copies files. It does not create symlinks, and it does not put the pack inside each project. `git pull` in the checkout does nothing to an existing install until `./install.sh update`.
+The installer copies files. It does not create symlinks, and it does not put the pack inside each project. `git pull` in the checkout does nothing to an existing install until `./install.sh update` from that checkout. From `~/.ai-harness`, `update` uses the recorded checkout, or the latest commit on `ORIGIN` when that checkout is gone.
 
 Restart the host after install. Ask for a feature, a bug fix, or a new repo. The `harness` skill is the entry point (`/harness` where the host exposes skill commands).
 
@@ -41,16 +42,21 @@ Optional SessionStart reminder: `templates/hooks/README.md`. The install works w
 ## Loop
 
 ```
-detect workspace/project
-explore → GATE
-design → GATE          # no implementation files before this
-write changes/ ledger
-plan vertical slices + PR policy → GATE
-for each slice:
-    ponytail ladder, then interface + smallest check, then implementation
-    keep the build green; ~5–6 files per commit
-    review: business + OWASP web/API + docs + ponytail-review → GATE
-finish
+name a tier → GATE
+trivial: edit, then one ponytail-review
+small:   one short design → GATE
+         changes/<id>/design.md and one slice
+         implement, then one review → GATE
+full:    detect workspace/project
+         explore → GATE
+         design → GATE          # no implementation files before this
+         write changes/ ledger
+         plan vertical slices + PR policy → GATE
+         for each slice:
+             ponytail ladder, then interface + smallest check, then implementation
+             keep the build green; ~5–6 files per commit
+             review: business + OWASP web/API + docs + ponytail-review → GATE
+         finish
 ```
 
 Work items are files only: `changes/changes.yml` and `changes/<id>/*.md`. No Linear/Jira/GitHub issue APIs in v1.

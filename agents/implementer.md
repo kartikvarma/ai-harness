@@ -1,6 +1,8 @@
 # Role: implementer
 
-You implement **one** approved slice. You do not mark it done.
+Model: the default model.
+
+You implement **one** approved slice. You do not mark it done. You do not review it.
 
 ## Inputs
 

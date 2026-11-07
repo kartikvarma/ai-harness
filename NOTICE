@@ -3,29 +3,33 @@ Copyright (c) 2026 the ai-harness authors
 SPDX-License-Identifier: MIT
 
 This pack vendors Superpowers skills (MIT) from Superpowers v5.1.0
-(https://github.com/obra/superpowers). Those files live under
-`.agents/skills/` with their original names. Superpowers copyright:
+(https://github.com/obra/superpowers). Installed copies keep their
+original names under `.agents/skills/`. Copies the product loop does
+not load keep those names under `extras/superpowers/`. Superpowers copyright:
 
   Copyright (c) 2025 Jesse Vincent
 
 The Superpowers license text is the MIT License. A copy of that license
 is included in LICENSE. The Superpowers copyright notice and permission
-notice apply to the vendored skill directories listed below:
+notice apply to the vendored skill directories listed below.
+Installed skills live under `.agents/skills/`. Skills the product loop
+does not load live under `extras/superpowers/`.
 
-  using-superpowers
-  brainstorming
-  writing-plans
-  test-driven-development
-  systematic-debugging
-  subagent-driven-development
-  executing-plans
-  verification-before-completion
-  requesting-code-review
-  receiving-code-review
-  finishing-a-development-branch
-  using-git-worktrees
-  dispatching-parallel-agents
-  writing-skills
+  .agents/skills/using-superpowers
+  .agents/skills/brainstorming
+  .agents/skills/test-driven-development
+  .agents/skills/systematic-debugging
+  .agents/skills/verification-before-completion
+  .agents/skills/receiving-code-review
+  .agents/skills/finishing-a-development-branch
+  .agents/skills/using-git-worktrees
+  extras/superpowers/writing-plans
+  extras/superpowers/subagent-driven-development
+  extras/superpowers/executing-plans
+  extras/superpowers/requesting-code-review
+  extras/superpowers/dispatching-parallel-agents
+  extras/superpowers/writing-skills
+  extras/superpowers/systematic-debugging-notes
 
 This pack also vendors two Ponytail skills (MIT) from Ponytail v4.10.0
 (https://github.com/DietrichGebert/ponytail). Ponytail copyright:

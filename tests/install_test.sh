@@ -12,6 +12,9 @@ cp "$ROOT/install.sh" "$SRC/install.sh"
 chmod +x "$SRC/install.sh"
 cp "$ROOT/AGENTS.md" "$ROOT/CLAUDE.md" "$ROOT/GEMINI.md" "$ROOT/LICENSE" "$ROOT/NOTICE" "$ROOT/README.md" "$ROOT/prompt.md" "$SRC/"
 cp -R "$ROOT/agents" "$ROOT/references" "$ROOT/templates" "$ROOT/.agents" "$SRC/"
+git -C "$SRC" init -q
+git -C "$SRC" add -A
+git -C "$SRC" -c user.email=test@example.com -c user.name=test commit -q -m init
 
 assert() {
   if ! eval "$1"; then
@@ -35,6 +38,7 @@ printf 'keep me\n' > "$HOME_A/.codex/AGENTS.md"
 HOME="$HOME_A" "$SRC/install.sh"
 HOME="$HOME_A" "$SRC/install.sh"
 
+assert '[ "$(cat "$HOME_A/.ai-harness/VERSION")" = "$(git -C "$SRC" rev-parse HEAD)" ]' "VERSION is the source commit"
 assert 'not_link "$HOME_A/.ai-harness/agents/explorer.md"' "pack home file is a real file"
 assert 'not_link "$HOME_A/.agents/skills/harness/SKILL.md"' "shared skill is a real file"
 assert 'not_link "$HOME_A/.claude/skills/harness/SKILL.md"' "claude skill is a real file"
@@ -49,14 +53,36 @@ assert '[ "$(grep -c "^keep me$" "$HOME_A/.codex/AGENTS.md")" = 1 ]' "existing c
 assert '[ "$(grep -c "ai-harness:start" "$HOME_A/.codex/AGENTS.md")" = 1 ]' "codex block is not duplicated"
 assert '! find "$HOME_A/.ai-harness" "$HOME_A/.agents/skills" "$HOME_A/.claude/skills" -type l | grep -q .' "install contains no symlinks"
 
-# A one-line source change is copied by update.
+# A one-line source change is copied by --update from this checkout.
 printf '\nponytail-update-marker\n' >> "$SRC/.agents/skills/harness/SKILL.md"
-HOME="$HOME_A" "$SRC/install.sh" update
+HOME="$HOME_A" "$SRC/install.sh" --update
 assert 'grep -q ponytail-update-marker "$HOME_A/.agents/skills/harness/SKILL.md"' "update refreshes the installed skill"
 assert 'grep -q ponytail-update-marker "$HOME_A/.claude/skills/harness/SKILL.md"' "update refreshes the claude skill"
 
+# The installed script has no newer checkout, so it follows ORIGIN's latest commit.
+git -C "$SRC" add -A
+git -C "$SRC" -c user.email=test@example.com -c user.name=test commit -q -m marker
+rm -f "$HOME_A/.ai-harness/SOURCE"
+printf '%s\n' "$SRC" > "$HOME_A/.ai-harness/ORIGIN"
+HOME="$HOME_A" "$HOME_A/.ai-harness/install.sh" update
+assert 'grep -q ponytail-update-marker "$HOME_A/.agents/skills/harness/SKILL.md"' "update from ORIGIN installs the latest commit"
+assert '[ "$(cat "$HOME_A/.ai-harness/VERSION")" = "$(git -C "$SRC" rev-parse HEAD)" ]' "VERSION follows the ORIGIN commit"
+
+rm -f "$HOME_A/.ai-harness/SOURCE" "$HOME_A/.ai-harness/ORIGIN"
+if HOME="$HOME_A" "$HOME_A/.ai-harness/install.sh" update; then
+  echo "FAIL: update without SOURCE or ORIGIN should stop" >&2
+  exit 1
+fi
+assert '[ -d "$HOME_A/.ai-harness" ]' "failed update leaves the install in place"
+echo "ok: update without SOURCE or ORIGIN stops"
+
 HOME="$HOME_A" "$SRC/install.sh" uninstall
 assert '[ ! -d "$HOME_A/.ai-harness" ]' "uninstall removes the pack home"
+if HOME="$HOME_A" "$SRC/install.sh" --update; then
+  echo "FAIL: update with no install should stop" >&2
+  exit 1
+fi
+echo "ok: update with no install stops"
 assert '[ ! -e "$HOME_A/.agents/skills/harness" ]' "uninstall removes managed skills"
 assert 'grep -q "^keep me$" "$HOME_A/.codex/AGENTS.md"' "uninstall leaves foreign instruction text"
 assert '! grep -q "ai-harness:start" "$HOME_A/.codex/AGENTS.md"' "uninstall removes the marked block"
@@ -81,5 +107,16 @@ assert 'grep -q "^project rules$" "$PROJ/AGENTS.md"' "project AGENTS.md keeps it
 assert 'grep -q "ai-harness:start" "$PROJ/AGENTS.md"' "project AGENTS.md gains the marker"
 HOME="$HOME_A" "$SRC/install.sh" project "$PROJ"
 assert '[ "$(grep -c "ai-harness:start" "$PROJ/AGENTS.md")" = 1 ]' "second project install does not duplicate the marker"
+
+BAD=$TMP/notgit
+mkdir -p "$BAD/home"
+cp -R "$SRC" "$BAD/pack"
+rm -rf "$BAD/pack/.git"
+if HOME="$BAD/home" "$BAD/pack/install.sh"; then
+  echo "FAIL: non-git source should stop the install" >&2
+  exit 1
+fi
+assert '[ ! -d "$BAD/home/.ai-harness" ]' "non-git source writes nothing"
+echo "ok: non-git source is refused"
 
 echo "all install checks passed"

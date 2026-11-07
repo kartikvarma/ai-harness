@@ -7,7 +7,7 @@ description: Use when a design is approved and work must be split into implement
 
 ## Overview
 
-Turn an approved design into named slices with interfaces and a PR policy. Do not implement here.
+Full tier only. The small tier does not call this skill. Turn an approved design into named slices with interfaces and a PR policy. Do not implement here.
 
 Rules: `references/vertical-slicing.md`. Ledger schema: `references/changes.schema.md`.
 

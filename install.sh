@@ -16,12 +16,13 @@ die() {
 
 usage() {
   cat <<'EOF'
-usage: ./install.sh [install|update|uninstall|project [dir]]
+usage: ./install.sh [install|update|--update|uninstall|project [dir]]
 
-  install     copy the pack to ~/.ai-harness and into each host (default)
-  update      refresh that copy from the checkout recorded at install time
-  uninstall   remove managed copies and the marked instruction blocks
-  project     copy the pack into a repository (no commit)
+  install      copy the pack to ~/.ai-harness and into each host (default)
+  update       refresh an existing install from this checkout
+  --update     same as update
+  uninstall    remove managed copies and the marked instruction blocks
+  project      copy the pack into a repository (no commit)
 EOF
 }
 
@@ -87,9 +88,12 @@ copy_skills() {
 copy_pack() {
   pack_root=$1
   pack_dest=$2
-  if [ -d "$pack_dest" ] && [ ! -f "$pack_dest/SOURCE" ]; then
+  write_source=${3:-yes}
+  git -C "$pack_root" rev-parse --verify HEAD >/dev/null 2>&1 \
+    || die "source must be a git checkout: $pack_root"
+  if [ -d "$pack_dest" ] && [ ! -f "$pack_dest/SOURCE" ] && [ ! -f "$pack_dest/VERSION" ]; then
     if find "$pack_dest" -mindepth 1 | grep -q .; then
-      die "refusing to replace $pack_dest because it has no SOURCE marker"
+      die "refusing to replace $pack_dest because it has no SOURCE or VERSION marker"
     fi
   fi
   rm -rf "$pack_dest"
@@ -101,12 +105,13 @@ copy_pack() {
     copy_path "$pack_root/$pack_name" "$pack_dest/$pack_name"
   done
   assert_no_symlinks "$pack_dest"
-  if git -C "$pack_root" rev-parse HEAD >/dev/null 2>&1; then
-    git -C "$pack_root" rev-parse HEAD > "$pack_dest/VERSION"
-  else
-    echo unknown > "$pack_dest/VERSION"
+  git -C "$pack_root" rev-parse HEAD > "$pack_dest/VERSION"
+  if git -C "$pack_root" remote get-url origin >/dev/null 2>&1; then
+    git -C "$pack_root" remote get-url origin > "$pack_dest/ORIGIN"
   fi
-  printf '%s\n' "$pack_root" > "$pack_dest/SOURCE"
+  if [ "$write_source" = yes ]; then
+    printf '%s\n' "$pack_root" > "$pack_dest/SOURCE"
+  fi
   chmod +x "$pack_dest/install.sh"
 }
 
@@ -170,11 +175,12 @@ warn_codex_override() {
 
 install_user() {
   root=$1
+  write_source=${2:-yes}
   home=$HOME_DIR/.ai-harness
   agents=$HOME_DIR/.agents/skills
   claude=$HOME_DIR/.claude/skills
   collect_collisions "$root" "$agents" "$claude"
-  copy_pack "$root" "$home"
+  copy_pack "$root" "$home" "$write_source"
   copy_skills "$root" "$agents" "$claude"
   block=$(mktemp)
   write_block "$home" "$block"
@@ -269,11 +275,32 @@ case "$cmd" in
     fi
     install_user "$SCRIPT_ROOT"
     ;;
-  update)
-    [ -f "$HOME_DIR/.ai-harness/SOURCE" ] || die "no install found at $HOME_DIR/.ai-harness"
-    source_root=$(cat "$HOME_DIR/.ai-harness/SOURCE")
-    [ -d "$source_root/.agents/skills" ] || die "recorded source is missing: $source_root"
-    install_user "$source_root"
+  update|--update)
+    home=$HOME_DIR/.ai-harness
+    [ -d "$home" ] || die "no install found at $home"
+    # This checkout wins, so a newer copy can refresh the install.
+    if [ "$SCRIPT_ROOT" != "$home" ] && git -C "$SCRIPT_ROOT" rev-parse --verify HEAD >/dev/null 2>&1; then
+      install_user "$SCRIPT_ROOT"
+    else
+      source_root=
+      if [ -f "$home/SOURCE" ]; then
+        source_root=$(cat "$home/SOURCE")
+        if ! git -C "$source_root" rev-parse --verify HEAD >/dev/null 2>&1; then
+          source_root=
+        fi
+      fi
+      if [ -n "$source_root" ]; then
+        install_user "$source_root"
+      elif [ -f "$home/ORIGIN" ]; then
+        origin=$(cat "$home/ORIGIN")
+        tmp=$(mktemp -d)
+        git clone -- "$origin" "$tmp/src"
+        install_user "$tmp/src" no
+        rm -rf "$tmp"
+      else
+        die "recorded source is missing and ORIGIN is absent: $home"
+      fi
+    fi
     ;;
   uninstall)
     uninstall_user
