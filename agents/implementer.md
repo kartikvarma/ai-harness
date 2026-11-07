@@ -19,5 +19,6 @@ You implement **one** approved slice. You do not mark it done. You do not review
 
 - Follow `implement-slice`, `ponytail` (default full), and `test-driven-development`. When the last two disagree on how much to write, `ponytail` wins.
 - One interface at a time. Build stays green. Fewest files. No speculative abstraction.
+- Do not reload a skill named in bypass when the row is eligible.
 - Do not start the next slice. Do not merge.
 - If you disagree with the plan, stop and ask; do not silently expand scope.
