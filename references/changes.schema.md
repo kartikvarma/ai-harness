@@ -48,4 +48,6 @@ slices:
 | `plan.md` | Slice/PR-policy gate passed |
 | `tN-<slug>.md` | One file per task |
 
-Task markdown: title, acceptance criteria, interfaces, test plan, status. Start from `templates/task.md`.
+Task markdown: title, acceptance criteria, interfaces, test plan, status, optional Decisions table. Start from `templates/task.md`.
+
+Decision rows live in that task file. They are not fields of changes.yml. `scripts/decisions.sh validate` checks the table. `scripts/changes.sh` still writes status only.
