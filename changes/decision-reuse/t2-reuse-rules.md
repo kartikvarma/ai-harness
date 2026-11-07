@@ -2,17 +2,17 @@
 
 - **id:** t2
 - **slice:** reuse-rules
-- **status:** proposed
+- **status:** done
 - **repo:** omit
 
 ## Acceptance criteria
 
-- [ ] `implement-slice` says to run a stored test command and not reload that skill to choose it
-- [ ] `implement-slice` says a non-zero exit returns to the actor
-- [ ] `review-slice` says the four passes stay a slow call
-- [ ] `harness` says the design gate and the `pr_policy` question are not rows
-- [ ] `agents/implementer.md` says not to reload a skill named in `bypass` when the row is eligible
-- [ ] `README.md` says a resolved Decisions row runs from its guard
+- [x] `implement-slice` says to run a stored test command and not reload that skill to choose it
+- [x] `implement-slice` says a non-zero exit returns to the actor
+- [x] `review-slice` says the four passes stay a slow call
+- [x] `harness` says the design gate and the `pr_policy` question are not rows
+- [x] `agents/implementer.md` says not to reload a skill named in `bypass` when the row is eligible
+- [x] `README.md` says a resolved Decisions row runs from its guard
 
 ## Interfaces this task owns
 

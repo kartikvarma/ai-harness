@@ -3,7 +3,7 @@ version: 1
 id: decision-reuse
 title: "Decision reuse"
 kind: feature
-status: in_progress
+status: done
 pr_policy: batched
 slices:
   - id: decision-template
@@ -15,10 +15,10 @@ slices:
         status: done
         path: changes/decision-reuse/t1-decision-template.md
   - id: reuse-rules
-    status: proposed
+    status: done
     interfaces: [host-routes]
     tasks:
       - id: t2
         title: "Host routes for a stored decision"
-        status: proposed
+        status: done
         path: changes/decision-reuse/t2-reuse-rules.md

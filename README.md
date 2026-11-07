@@ -59,6 +59,8 @@ full:    detect workspace/project
          finish
 ```
 
+A resolved Decisions row runs when its guard matches the latest receipt. The host does not reload the skill named in bypass.
+
 Work items are files only: `changes/changes.yml` and `changes/<id>/*.md`. No Linear/Jira/GitHub issue APIs in v1.
 
 ## Workspace vs project

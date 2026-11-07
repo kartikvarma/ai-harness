@@ -7,7 +7,7 @@ description: Use when a slice's implementation is done and must be checked for b
 
 ## Overview
 
-Four required passes. The implementer does not self-approve. If the host can spawn subagents, dispatch `agents/reviewer.md` and `agents/security-auditor.md` in parallel. Otherwise play reviewer, then security-auditor, in this session after a deliberate context switch (re-read the diff as if you did not write it).
+Four required passes. The four passes stay a slow call. The implementer does not self-approve. Do not store `review-slice`, `owasp-web`, `owasp-api`, or `ponytail-review` as a decision action. When the user accepts the review and a stored row is eligible, set status to `done` from that row. A requested fix returns to `implement-slice`. If the host can spawn subagents, dispatch `agents/reviewer.md` and `agents/security-auditor.md` in parallel. Otherwise play reviewer, then security-auditor, in this session after a deliberate context switch (re-read the diff as if you did not write it).
 
 The reviewer follows `agents/reviewer.md`, which loads `ponytail-review`. Do not load `ponytail-review` a second time. It hunts complexity only. It does not replace the business, OWASP, or docs passes, and it does not apply fixes.
 

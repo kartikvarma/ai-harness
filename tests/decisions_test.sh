@@ -104,5 +104,11 @@ assert_bad "$TMP/slow.md" "a slow action is rejected"
 
 assert_ok "$ROOT/templates/task.md" "the task template validates"
 assert 'grep -q "not fields of changes.yml" "$ROOT/references/changes.schema.md"' "schema keeps decisions out of changes.yml"
+assert 'grep -q "The design gate and the pr_policy question are not rows." "$ROOT/.agents/skills/harness/SKILL.md"' "design gate stays a slow call"
+assert 'grep -q "Do not reload this skill to choose it." "$ROOT/.agents/skills/implement-slice/SKILL.md"' "implement-slice reuses a stored command"
+assert 'grep -q "A non-zero exit returns to this procedure." "$ROOT/.agents/skills/implement-slice/SKILL.md"' "a failed test returns to the actor"
+assert 'grep -q "The four passes stay a slow call." "$ROOT/.agents/skills/review-slice/SKILL.md"' "review-slice stays a slow call"
+assert 'grep -q "Do not reload a skill named in bypass when the row is eligible." "$ROOT/agents/implementer.md"' "implementer skips a bypassed skill"
+assert 'grep -q "A resolved Decisions row runs when its guard matches the latest receipt." "$ROOT/README.md"' "the loop names guarded reuse"
 
 echo "all decision checks passed"

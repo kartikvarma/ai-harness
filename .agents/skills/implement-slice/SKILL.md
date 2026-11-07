@@ -25,6 +25,8 @@ Implement in this session using the `agents/implementer.md` role. If the host ca
 
 3. **Build:** after each interface, run the project’s test/build command. If it fails, fix before continuing. Do not leave the main flow broken.
 
+   If the task `Decisions` table has an eligible row for that command, run its args. Do not reload this skill to choose it. Predecessor done, guard true, and literal args make a row eligible. A non-zero exit returns to this procedure. A commit over about five files returns to this procedure. Set slice status to `review` from a row only when the test exit code is 0.
+
 4. **Commits:** typically 5–6 files. If a commit would be larger, **ask**. Message says what the interface/slice did.
 
 5. **PRs:** follow `pr_policy` from `changes.yml`. Do not merge unless the user asks.
