@@ -11,12 +11,12 @@ One approved slice. Climb the ladder, then the smallest check, then the code. Ke
 
 **REQUIRED SUB-SKILL:** `ponytail` (default **full**). Read the slice and the code it touches, then stop at the first rung that holds. `ponytail` decides how much code exists.
 **REQUIRED SUB-SKILL:** `test-driven-development` for the order of work. When it disagrees with `ponytail` on how much to write, `ponytail` wins.
-If the host supports isolated worktrees, **REQUIRED SUB-SKILL:** `using-git-worktrees` (ask before creating).  
-If the slice has independent tasks and the host can spawn subagents, prefer `subagent-driven-development`; otherwise implement in this session using the `agents/implementer.md` role. Inject `ponytail` into every child that writes code.
+If the host supports isolated worktrees, **REQUIRED SUB-SKILL:** `using-git-worktrees` (ask before creating).
+Implement in this session using the `agents/implementer.md` role. If the host can spawn, one child may implement. Inject `ponytail` into that child. That child does not review.
 
 ## Procedure
 
-1. Read `changes/<id>/plan.md`, the slice’s task files, and the **target repo’s** `AGENTS.md` for test/build commands. Never invent a test runner.
+1. Read the spec and the **target repo’s** `AGENTS.md` for test/build commands. Never invent a test runner. On the full tier the spec is `changes/<id>/plan.md` and the slice’s task files. On the small tier the spec is `changes/<id>/design.md`.
 
 2. For each interface the slice owns:
    - Write the contract `ponytail` still allows (types, signatures, HTTP schema, or module API). Skip a speculative interface and say so in one line.

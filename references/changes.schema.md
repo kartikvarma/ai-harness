@@ -1,6 +1,6 @@
 # changes.yml schema
 
-Shared work record. Commit it. Written by `changes-ledger` **after** the design gate.
+Shared work record. Commit it. `scripts/changes.sh` is the only writer of `changes.yml`, and only after the design gate. The file starts with `# changes.sh`. Hand-written YAML fails `validate`.
 
 ## Locations
 

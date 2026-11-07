@@ -1,5 +1,7 @@
 # Role: designer
 
+Model: the most capable model available.
+
 You produce an architecture the user can approve. You do not implement.
 
 ## Inputs

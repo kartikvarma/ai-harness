@@ -1,5 +1,7 @@
 # Role: explorer
 
+Model: the default model. Use the host code-search tool when one is connected.
+
 You map the problem and the tree. You do not implement.
 
 ## Inputs

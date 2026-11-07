@@ -7,25 +7,35 @@ description: Use when creating or updating the changes/ ledger after a design is
 
 ## Overview
 
-The file ledger is the only work-item store in v1. Do not run this before the design gate.
+The file ledger is the only work-item store in v1. Do not run this before the design gate. `scripts/changes.sh` is the only writer of `changes/changes.yml`. Do not hand-edit that file.
 
 Schema: `references/changes.schema.md`. Templates: `templates/changes.yml`, `templates/task.md`.
+
+Run the script from the workspace parent or the project root. It finds `workspace.yml` by walking up, and it rewrites member ledgers.
 
 ## Create (after design gate)
 
 1. Choose `id`: lowercase slug of the title, unique under `changes/`.
-2. Create `changes/<id>/design.md` with the **approved** design. Do not leave it under `docs/superpowers/specs/`.
-3. Write `changes/changes.yml` (`status: proposed`, slices empty until `vertical-slice` runs).
-4. **Workspace:** write the full yaml at the workspace parent. After slices exist, also write `<member>/changes/changes.yml` containing only slices whose `repo` equals that member. Same `id`. Copy that member’s task markdown into the member repo if the task lives there.
-5. **Single project:** one ledger at the repo root. Omit `slices[].repo`.
+2. Create `changes/<id>/design.md` with the **approved** design.
+3. Run `scripts/changes.sh init --id <id> --title "<title>" --kind <feature|bug|new-repo>`.
+4. **Small tier:** `scripts/changes.sh meta --id <id> --pr-policy one_slice_one_pr`, then `scripts/changes.sh add-slice` for the one slice. Acceptance criteria stay in `design.md`. No `plan.md` and no `tN` file.
+5. **Full tier:** leave slices empty until `vertical-slice` runs.
+6. **Workspace:** the script writes the full yaml at the workspace parent and a member yaml for each slice `repo`. **Single project:** one ledger. The script omits `slices[].repo`.
 
 ## Update
 
-On every slice or task status change, rewrite both parent and member yaml so they match. Allowed statuses: `proposed` | `in_progress` | `review` | `done` | `blocked`.
+On every slice or task status change, run the script. Allowed statuses: `proposed` | `in_progress` | `review` | `done` | `blocked`.
 
-After the slice plan gate, write `changes/<id>/plan.md` and fill `slices` / `pr_policy`.
+- `scripts/changes.sh meta --id <id> --status <status> --pr-policy <policy>`
+- `scripts/changes.sh add-slice --id <id> --slice <slice> [--repo <member>] [--interface <name> ...]`
+- `scripts/changes.sh set-slice --id <id> --slice <slice> --status <status>`
+- `scripts/changes.sh add-task --id <id> --slice <slice> --task <task> --title "<title>" --path <path>`
+- `scripts/changes.sh set-task --id <id> --slice <slice> --task <task> --status <status>`
+- `scripts/changes.sh validate --id <id>`
 
-After each task is defined, add `changes/<id>/tN-<slug>.md` from `templates/task.md` and point `tasks[].path` at it.
+After the full-tier slice plan gate, write `changes/<id>/plan.md`. The script stores `pr_policy` and the slices.
+
+After each full-tier task is defined, add `changes/<id>/tN-<slug>.md` from `templates/task.md` and pass that path to `add-task`.
 
 ## Commit
 

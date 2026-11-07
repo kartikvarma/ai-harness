@@ -7,9 +7,21 @@ description: Use when the user wants a new feature, a bug fix, or a new reposito
 
 ## Overview
 
-Product loop for features, bugs, and new repos. Gates are blocking. No implementation files, `changes/`, or `git init` before the design gate.
+Product loop for features, bugs, and new repos. Name a tier, give the reason, and wait for one confirmation. On a small or full change, no implementation files, `changes/`, or `git init` before the design gate.
+
+## Tier
+
+| Tier | Rule | Next |
+|---|---|---|
+| Trivial | No behavior change. Existing files only. A typo, a comment, or a local rename. | Make the edit. Run one `ponytail-review` on the diff. Stop. |
+| Small | One git repo, one interface, and a pattern that already exists in that repo. | One message: the problem, a design of a few sentences, and the one slice. After approval, write `changes/<id>/design.md` and a one-slice ledger with `pr_policy: one_slice_one_pr`. No `plan.md` and no `tN` file. Acceptance criteria live in the design. Then `implement-slice` and one `review-slice`. |
+| Full | Two repos, a new subsystem, an unclear fit, or the user says full. | The dispatch table below. |
+
+A workspace change that touches two repos is full. `vertical-slice` runs only on the full tier.
 
 ## Dispatch
+
+Full tier only.
 
 | Phase | Skill | Gate |
 |---|---|---|
@@ -18,30 +30,30 @@ Product loop for features, bugs, and new repos. Gates are blocking. No implement
 | design | continue `brainstorming` (use `agents/designer.md`) | Architecture — **first files allowed after this** |
 | ledger | `changes-ledger` | — |
 | slices | `vertical-slice` | Slice list + `pr_policy` |
-| each slice | `implement-slice` (with `ponytail`) then `review-slice` (with `ponytail-review`) | Review accepted |
+| each slice | `implement-slice` (with `ponytail`) then `review-slice` | Review accepted |
 | new repo | `new-repo` after design gate, then ledger → slices | — |
 | finish | `finishing-a-development-branch` | User picks merge/PR/keep |
 
-Bugs: if behavior is unexpected, run `systematic-debugging` during explore.
+Bugs: if behavior is unexpected, run `systematic-debugging` during explore. A trivial typo is not a bug investigation.
 
-## Path override
+## Paths
 
-Superpowers skills default to `docs/superpowers/`. Do not use those paths. After the design gate, write `changes/<id>/design.md` and `changes/<id>/plan.md` only.
+Write the approved design to `changes/<id>/design.md`. On the full tier, also write `changes/<id>/plan.md`. Do not write a spec or a plan anywhere else.
 
 Pack-relative paths (`agents/`, `references/`, `templates/`) resolve from the harness home. In a project install, that home is the directory that contains `AGENTS.md`. In a user install, it is the absolute path in the host instruction block. Do not look for those directories in the project being edited unless that project is the harness home.
 
 ## Subagents
 
-If the host can spawn children, inject the matching file from `agents/` into the child prompt. Children cannot spawn children — keep orchestration in this session. If the host cannot spawn, play the role yourself.
+If the host can spawn children, inject the matching file from `agents/` into the child prompt. Children cannot spawn children — keep orchestration in this session. If the host cannot spawn, play the role yourself. Dispatch `agents/reviewer.md` and `agents/security-auditor.md` in parallel.
 
 ## Red flags
 
 | Excuse | Reality |
 |---|---|
-| "It's a small fix" | Still detect → explore → design gate. The design can be short. |
-| "I'll add changes.yml later" | Ledger is created at the design gate, not at the end. |
+| "It's a small fix" | Name the tier. Trivial skips the design gate. Small and full do not. |
+| "I'll add changes.yml later" | On small and full, the ledger is created at the design gate, not at the end. |
 | "OWASP doesn't apply" | Run the checklist; skip items with a one-line reason. |
 | "I'll batch commits, it's faster" | 5–6 files or ask. `pr_policy` was already chosen. |
 | "Self-review is enough" | `review-slice` is a different role than implementer. |
 | "We'll need that abstraction later" | Climb `ponytail` first. Speculative code is skipped. |
-| "Ponytail review can wait" | `ponytail-review` is a required pass on every slice diff. |
+| "Ponytail review can wait" | `ponytail-review` runs on every slice diff, and on a trivial diff. |

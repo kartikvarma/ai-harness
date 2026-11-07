@@ -1,7 +1,11 @@
 ---
 name: using-superpowers
-description: Use when starting any conversation - establishes how to find and use skills, requiring Skill tool invocation before ANY response including clarifying questions
+description: Use when a harness skill names a Superpowers skill, or when mapping Claude Code tool names on another host. For a feature, a bug, or a new repo, read harness/SKILL.md first.
 ---
+
+# Harness
+
+For a feature, a bug, or a new repo, read `harness/SKILL.md` and follow it. Load another skill only when that file or the user names it. This block overrides the rest of this file when they conflict.
 
 <SUBAGENT-STOP>
 If you were dispatched as a subagent to execute a specific task, skip this skill.
