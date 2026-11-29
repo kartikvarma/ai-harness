@@ -59,7 +59,7 @@ full:    detect workspace/project
          finish
 ```
 
-Work items are files only: `changes/changes.yml` and `changes/<id>/*.md`. No Linear/Jira/GitHub issue APIs in v1.
+Work items are files only: `changes/<id>/change.yml` and `changes/<id>/*.md`. No Linear/Jira/GitHub issue APIs in v1.
 
 ## Workspace vs project
 

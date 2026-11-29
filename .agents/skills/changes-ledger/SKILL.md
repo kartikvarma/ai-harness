@@ -7,9 +7,9 @@ description: Use when creating or updating the changes/ ledger after a design is
 
 ## Overview
 
-The file ledger is the only work-item store in v1. Do not run this before the design gate. `scripts/changes.sh` is the only writer of `changes/changes.yml`. Do not hand-edit that file.
+The file ledger is the only work-item store in v1. Do not run this before the design gate. `scripts/changes.sh` is the only writer of `changes/<id>/change.yml`. Do not hand-edit that file.
 
-Schema: `references/changes.schema.md`. Templates: `templates/changes.yml`, `templates/task.md`.
+Schema: `references/changes.schema.md`. Templates: `templates/change.yml`, `templates/task.md`.
 
 Run the script from the workspace parent or the project root. It finds `workspace.yml` by walking up, and it rewrites member ledgers.
 

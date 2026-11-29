@@ -1,0 +1,12 @@
+# changes.sh
+version: 1
+id: ledger-path-and-commits
+title: "Per-feature change.yml and commit prefixes"
+kind: feature
+status: done
+pr_policy: one_slice_one_pr
+slices:
+  - id: ledger-path-and-commits
+    status: done
+    interfaces: [change.yml]
+    tasks: []

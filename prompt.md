@@ -20,7 +20,7 @@ I'm trying to create an AI Harness using skills, tools and agents to setup a wor
 
 ### Changes
 * Always maintains a changes directory in the project or multiple changes directories if working in a workspace environment, one in the Workspace and one in each repo.
-* The changes should be documented in a changes.yml file with the tasks and status 
+* The changes should be documented in a change.yml file inside the feature directory with the tasks and status 
 
 ### Flow
 The flow of implementation should be as follows
