@@ -101,7 +101,7 @@ copy_pack() {
   for pack_name in AGENTS.md CLAUDE.md GEMINI.md LICENSE NOTICE README.md prompt.md install.sh; do
     cp "$pack_root/$pack_name" "$pack_dest/$pack_name"
   done
-  for pack_name in agents references templates .agents; do
+  for pack_name in agents references templates .agents scripts; do
     copy_path "$pack_root/$pack_name" "$pack_dest/$pack_name"
   done
   assert_no_symlinks "$pack_dest"
@@ -122,7 +122,7 @@ write_block() {
 $START_MARK
 Harness home: $home
 Before a new feature, a bug fix, or a new repo, read that home's AGENTS.md and follow it.
-When a skill names agents/, references/, or templates/, read those paths under the harness home.
+When a skill names agents/, references/, templates/, or scripts/, read those paths under the harness home.
 Write changes/ and workspace.yml in the project you are working on.
 $END_MARK
 EOF
@@ -235,7 +235,7 @@ project_install() {
     exit 1
   fi
   rm -f "$collisions"
-  for pack_name in agents references templates .agents; do
+  for pack_name in agents references templates .agents scripts; do
     copy_path "$project_root/$pack_name" "$project_dest/$pack_name"
   done
   copy_skills_claude_only "$project_root" "$project_claude"

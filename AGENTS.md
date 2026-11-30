@@ -14,12 +14,12 @@ If this file and a skill conflict, this file wins. If the target project and thi
 ## Before any task
 
 1. If the user wants a **new feature**, a **bug fix**, or a **new repo** — or says `/harness` — read `.agents/skills/harness/SKILL.md` and follow it. Do not start implementation first. Load another skill only when that file or the user names it.
-2. Skills live in `.agents/skills/<name>/SKILL.md`. Role prompts live in `agents/`. Schemas and OWASP checklists live in `references/`. Copy-paste templates live in `templates/`.
+2. Skills live in `.agents/skills/<name>/SKILL.md`. Role prompts live in `agents/`. Schemas and OWASP checklists live in `references/`. Copy-paste templates live in `templates/`. The ledger writer is `scripts/changes.sh` under the harness home.
 3. Coding follows `.agents/skills/ponytail/SKILL.md` (default **full**). Slice review includes `.agents/skills/ponytail-review/SKILL.md` as its own pass, beside business criteria, OWASP, and docs. Ponytail does not drop security, data-loss handling, accessibility, or an acceptance criterion in the approved design. The target project's test and build commands still decide how checks run.
 4. A question about what something is, or `/explain-it`, uses `.agents/skills/explain-it/SKILL.md`. That question does not start the feature loop.
 
 <!-- ai-harness:start -->
-Pack-relative paths (`agents/`, `references/`, `templates/`) resolve from the harness home. In a project install, that home is the directory that contains this file. In a user install, it is the absolute path named in the host instruction block.
+Pack-relative paths (`agents/`, `references/`, `templates/`, `scripts/`) resolve from the harness home. In a project install, that home is the directory that contains this file. In a user install, it is the absolute path named in the host instruction block.
 <!-- ai-harness:end -->
 
 ## Hosts without a Skill tool

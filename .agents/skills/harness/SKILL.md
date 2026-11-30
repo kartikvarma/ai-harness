@@ -40,7 +40,7 @@ Bugs: if behavior is unexpected, run `systematic-debugging` during explore. A tr
 
 Write the approved design to `changes/<id>/design.md`. On the full tier, also write `changes/<id>/plan.md`. Do not write a spec or a plan anywhere else.
 
-Pack-relative paths (`agents/`, `references/`, `templates/`) resolve from the harness home. In a project install, that home is the directory that contains `AGENTS.md`. In a user install, it is the absolute path in the host instruction block. Do not look for those directories in the project being edited unless that project is the harness home.
+Pack-relative paths (`agents/`, `references/`, `templates/`, `scripts/`) resolve from the harness home. In a project install, that home is the directory that contains `AGENTS.md`. In a user install, it is the absolute path in the host instruction block. Do not look for those directories in the project being edited unless that project is the harness home.
 
 ## Subagents
 
