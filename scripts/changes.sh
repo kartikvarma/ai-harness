@@ -1,5 +1,5 @@
 #!/bin/sh
-# The only writer of changes/changes.yml. Canonical files start with "# changes.sh".
+# The only writer of changes/<id>/change.yml. Canonical files start with "# changes.sh".
 set -eu
 exec python3 - "$@" <<'PY'
 import argparse
@@ -181,12 +181,12 @@ def members_of(root):
     return found
 
 
-def ledger_path(root):
-    return root / "changes" / "changes.yml"
+def ledger_path(root, change_id):
+    return root / "changes" / change_id / "change.yml"
 
 
 def load(root, change_id):
-    path = ledger_path(root)
+    path = ledger_path(root, change_id)
     if not path.exists():
         die("no ledger at " + str(path))
     led = parse(path.read_text(), str(path))
@@ -234,7 +234,7 @@ def check_ledger(led, root):
 
 def save(root, led):
     check_ledger(led, root)
-    path = ledger_path(root)
+    path = ledger_path(root, led["id"])
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(dump(led))
     member_paths = members_of(root)
@@ -242,7 +242,7 @@ def save(root, led):
         return
     for member in member_paths:
         subset = [sl for sl in led["slices"] if sl.get("repo") == member]
-        dest = root / member / "changes" / "changes.yml"
+        dest = root / member / "changes" / led["id"] / "change.yml"
         if not subset and not dest.exists():
             continue
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -311,7 +311,7 @@ def main():
         if args.kind not in KINDS:
             die("bad kind: " + args.kind)
         check_status(args.status)
-        path = ledger_path(root)
+        path = ledger_path(root, args.id)
         if path.exists():
             die("ledger already exists: " + str(path))
         led = blank()

@@ -25,8 +25,8 @@ Implement in this session using the `agents/implementer.md` role. If the host ca
 
 3. **Build:** after each interface, run the project’s test/build command. If it fails, fix before continuing. Do not leave the main flow broken.
 
-4. **Commits:** typically 5–6 files. If a commit would be larger, **ask**. Message says what the interface/slice did.
+4. **Commits:** typically 5–6 files. If a commit would be larger, **ask**. Prefix: `feat:` when the change `kind` is `feature` or `new-repo`; `chore:` for bug fixes and other maintenance. Rest of the message says what the interface/slice did.
 
-5. **PRs:** follow `pr_policy` from `changes.yml`. Do not merge unless the user asks.
+5. **PRs:** follow `pr_policy` from `change.yml`. Do not merge unless the user asks.
 
 6. Call `changes-ledger` to set the slice `status: review` and mark finished tasks `done`.

@@ -51,7 +51,7 @@ If the host can spawn children, inject the matching file from `agents/` into the
 | Excuse | Reality |
 |---|---|
 | "It's a small fix" | Name the tier. Trivial skips the design gate. Small and full do not. |
-| "I'll add changes.yml later" | On small and full, the ledger is created at the design gate, not at the end. |
+| "I'll add change.yml later" | On small and full, the ledger is created at the design gate, not at the end. |
 | "OWASP doesn't apply" | Run the checklist; skip items with a one-line reason. |
 | "I'll batch commits, it's faster" | 5–6 files or ask. `pr_policy` was already chosen. |
 | "Self-review is enough" | `review-slice` is a different role than implementer. |

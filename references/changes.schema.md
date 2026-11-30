@@ -1,12 +1,12 @@
-# changes.yml schema
+# change.yml schema
 
-Shared work record. Commit it. `scripts/changes.sh` is the only writer of `changes.yml`, and only after the design gate. The file starts with `# changes.sh`. Hand-written YAML fails `validate`.
+Shared work record. Commit it. `scripts/changes.sh` is the only writer of `change.yml`, and only after the design gate. The file starts with `# changes.sh`. Hand-written YAML fails `validate`.
 
 ## Locations
 
-- **Single project:** `<repo>/changes/changes.yml` plus `changes/<id>/*.md`
-- **Workspace parent:** the full ledger (every slice)
-- **Member repo:** only slices whose `repo` matches that member. Same `id`.
+- **Single project:** `<repo>/changes/<id>/change.yml` plus `changes/<id>/*.md`
+- **Workspace parent:** the full ledger (every slice) at `changes/<id>/change.yml`
+- **Member repo:** only slices whose `repo` matches that member, at `<member>/changes/<id>/change.yml`. Same `id`.
 
 ## File
 
@@ -44,6 +44,7 @@ slices:
 
 | File | When |
 |---|---|
+| `change.yml` | Ledger created at the design gate |
 | `design.md` | Design gate passed |
 | `plan.md` | Slice/PR-policy gate passed |
 | `tN-<slug>.md` | One file per task |
