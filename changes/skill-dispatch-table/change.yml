@@ -1,0 +1,12 @@
+# changes.sh
+version: 1
+id: skill-dispatch-table
+title: "Hard skill dispatch table"
+kind: feature
+status: done
+pr_policy: one_slice_one_pr
+slices:
+  - id: skill-dispatch-table
+    status: done
+    interfaces: [skill-dispatch]
+    tasks: []
