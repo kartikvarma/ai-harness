@@ -1,8 +1,9 @@
 # Harness
 
-This project uses AI Harness. Before a new feature, bug fix, or new repo:
+This project uses AI Harness. Load a skill only when the dispatch below names it, the active parent skill names it, or the user names it. Do not fish for skills.
 
-1. Read `.agents/skills/harness/SKILL.md` and follow it. Load another skill only when that file or the user names it.
+1. New feature, bug fix, new repo, or `/harness` → read `.agents/skills/harness/SKILL.md` and follow it.
+2. Explain / `/explain-it` → `.agents/skills/explain-it/SKILL.md` only.
 
 Pack-relative paths (`agents/`, `references/`, `templates/`, `scripts/`) resolve from the harness home. In a project install, that home is the directory that contains `AGENTS.md`. In a user install, it is the absolute path named in the host instruction block.
 

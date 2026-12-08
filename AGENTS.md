@@ -19,7 +19,7 @@ Load a skill only when this table names it, the active parent skill names it as 
 |---|---|
 | New feature, bug fix, new repo, or `/harness` | `.agents/skills/harness/SKILL.md` only. Then load skills that file names. Do not start implementation first. |
 | What / how / explain / `/explain-it` | `.agents/skills/explain-it/SKILL.md` only. Does not start the feature loop. |
-| Coding inside an approved harness slice | `.agents/skills/ponytail/SKILL.md` (default **full**), plus sub-skills the active parent names. Slice review includes `ponytail-review` beside business criteria, OWASP, and docs. Ponytail does not drop security, data-loss handling, accessibility, or an acceptance criterion in the approved design. The target project's test and build commands still decide how checks run. |
+| Coding inside an approved harness slice | `.agents/skills/ponytail/SKILL.md` (default **full**), plus sub-skills the active parent names (`implement-slice`, `review-slice`, …). |
 | User names a skill | That skill under `.agents/skills/<name>/SKILL.md`. |
 | Otherwise | No skill load. |
 

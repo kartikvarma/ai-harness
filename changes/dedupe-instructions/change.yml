@@ -1,0 +1,12 @@
+# changes.sh
+version: 1
+id: dedupe-instructions
+title: "Dedupe instruction restatements"
+kind: feature
+status: done
+pr_policy: one_slice_one_pr
+slices:
+  - id: dedupe-instructions
+    status: done
+    interfaces: [instruction-router]
+    tasks: []
