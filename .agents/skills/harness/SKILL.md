@@ -19,6 +19,16 @@ Product loop for features, bugs, and new repos. Name a tier, give the reason, an
 
 A workspace change that touches two repos is full. `vertical-slice` runs only on the full tier.
 
+## Load sets
+
+Load only what the tier needs. Do not pre-load optional skills.
+
+| Tier | Mandatory | Optional (load only when needed) |
+|---|---|---|
+| Trivial | Edit, then `ponytail-review` on the diff | — |
+| Small | This skill → ledger after design gate → `ponytail` + `implement-slice` → `review-slice` | `test-driven-development` when the Testing contract requires a check; `using-git-worktrees` only when creating a worktree; `changes-ledger` when writing the ledger |
+| Full | Dispatch phases below (including `ponytail` inside each implement) | Same optionals as small; `systematic-debugging` only for unexpected behavior; `finishing-a-development-branch` at finish |
+
 ## Dispatch
 
 Full tier only.

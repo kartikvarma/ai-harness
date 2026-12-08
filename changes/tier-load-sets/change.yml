@@ -1,0 +1,12 @@
+# changes.sh
+version: 1
+id: tier-load-sets
+title: "Tier-scoped skill load sets"
+kind: feature
+status: done
+pr_policy: one_slice_one_pr
+slices:
+  - id: tier-load-sets
+    status: done
+    interfaces: [load-sets]
+    tasks: []
