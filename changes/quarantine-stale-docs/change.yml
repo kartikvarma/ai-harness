@@ -1,0 +1,12 @@
+# changes.sh
+version: 1
+id: quarantine-stale-docs
+title: "Quarantine stale prompt.md and extras"
+kind: feature
+status: done
+pr_policy: one_slice_one_pr
+slices:
+  - id: quarantine-stale-docs
+    status: done
+    interfaces: [quarantine-docs]
+    tasks: []

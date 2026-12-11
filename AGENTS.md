@@ -40,3 +40,4 @@ Read the `SKILL.md` with the file-read tool and follow it. Tool names in Superpo
 - Call Linear, Jira, or GitHub issue APIs (v1 is file-ledger only)
 - Skip the PR-policy question on a full change, or the per-slice review gate on a small or full change
 - Implement or review a slice without loading `ponytail` / `ponytail-review`
+- Follow `prompt.md` (historical stub only) or read `extras/` unless vendoring/authoring skills
