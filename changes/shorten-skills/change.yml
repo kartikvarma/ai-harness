@@ -23,7 +23,7 @@ slices:
     interfaces: [skill-finishing]
     tasks: []
   - id: brainstorming
-    status: proposed
+    status: done
     interfaces: [skill-brainstorming]
     tasks: []
   - id: receiving-review
