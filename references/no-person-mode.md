@@ -48,6 +48,7 @@ Stop, report where the run stands, and wait for the user when any of these happe
 
 - A merge, branch discard, history rewrite, or force-push would be needed
 - The work would change an acceptance criterion or add scope beyond the confirmed steps
+- Review feedback conflicts with a decision the user already made
 - A critical or high security finding is still open after one fix round
 - The build or tests cannot be made green after one fix round
 - Credentials, secrets, or access are missing

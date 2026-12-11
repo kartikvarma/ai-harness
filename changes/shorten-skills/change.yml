@@ -27,7 +27,7 @@ slices:
     interfaces: [skill-brainstorming]
     tasks: []
   - id: receiving-review
-    status: proposed
+    status: done
     interfaces: [skill-receiving-review]
     tasks: []
   - id: verification
