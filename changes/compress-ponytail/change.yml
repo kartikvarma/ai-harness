@@ -1,0 +1,12 @@
+# changes.sh
+version: 1
+id: compress-ponytail
+title: "Compress ponytail hot path"
+kind: feature
+status: done
+pr_policy: one_slice_one_pr
+slices:
+  - id: compress-ponytail
+    status: done
+    interfaces: [ponytail-hot-path]
+    tasks: []
