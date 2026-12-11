@@ -20,3 +20,5 @@ Greenfield only **after** the design gate. Then the same ledger and slice loop a
 4. `kind: new-repo`. Call `changes-ledger`, then `vertical-slice`, then implement/review as `harness` specifies.
 
 5. If this repo sits in a workspace, refresh `workspace.yml` via `detect-workspace` (new member).
+
+No-person mode: an unknown stack or test command is a stop condition. Skip LICENSE unless the confirmed steps named one (`references/no-person-mode.md`).

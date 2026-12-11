@@ -1,0 +1,12 @@
+# changes.sh
+version: 1
+id: no-person-mode
+title: "No-person mode with one upfront confirmation"
+kind: feature
+status: done
+pr_policy: one_slice_one_pr
+slices:
+  - id: no-person-mode
+    status: done
+    interfaces: [harness-mode]
+    tasks: []

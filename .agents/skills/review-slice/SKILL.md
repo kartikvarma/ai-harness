@@ -27,4 +27,6 @@ Present findings. **Wait for the user** before the next slice.
 - Issues found: fix (or user `wontfix`), re-review, then ledger `done`
 - Clean: ledger slice `status: done`
 
+No-person mode: do not wait. Fix open findings, re-review once, record any `wontfix` with a reason, then continue. An open critical/high security finding after that is a stop condition (`references/no-person-mode.md`).
+
 **REQUIRED SUB-SKILL:** `verification-before-completion` before claiming the slice is done.

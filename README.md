@@ -61,6 +61,8 @@ full:    detect workspace/project
 
 Work items are files only: `changes/<id>/change.yml` and `changes/<id>/*.md`. No Linear/Jira/GitHub issue APIs in v1.
 
+**No-person mode:** ask for it and the agent sends one confirmation listing the tier, every step that will run, the default that replaces each gate, and when it will stop and ask. After your yes, it runs to an open PR without waiting. It never merges, discards, or force-pushes. Details: `references/no-person-mode.md`.
+
 ## Workspace vs project
 
 | | How it is detected | Local file | Shared ledger |

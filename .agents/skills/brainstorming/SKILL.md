@@ -13,6 +13,8 @@ Start by understanding the current project context, then ask a few questions to 
 Do NOT invoke any implementation skill, write any code, scaffold any project, or take any implementation action until you have presented a design and the user has approved it. This applies to EVERY project regardless of perceived simplicity.
 </HARD-GATE>
 
+**No-person mode** (confirmed in `harness`): do not ask questions or wait for approval. Follow `references/no-person-mode.md` — record each choice under `## Assumptions` in the design.
+
 ## Anti-Pattern: "This Is Too Simple To Need A Design"
 
 On the full tier, a short design still needs approval. A trivial change does not enter this skill. A small change uses the short design in `harness`, not this checklist.

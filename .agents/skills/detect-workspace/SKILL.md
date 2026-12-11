@@ -31,7 +31,7 @@ Schema: `references/workspace.schema.md`. Template: `templates/workspace.yml`.
    - Missing members: ask before removing
    - Ensure `workspace.yml` is gitignored (`templates/gitignore-workspace`). Never `git add` it.
 
-6. **Confirm** with the user if the file was created, membership changed, or any role is `unknown`. Ask for roles. If the file existed and membership is unchanged, skip the confirm.
+6. **Confirm** with the user if the file was created, membership changed, or any role is `unknown`. Ask for roles. If the file existed and membership is unchanged, skip the confirm. No-person mode: infer roles instead of asking and list them in the design Assumptions. Never remove a missing member without the user.
 
 7. Report `{ kind: workspace, root, members }`.
 

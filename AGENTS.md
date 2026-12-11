@@ -18,6 +18,7 @@ Load a skill only when this table names it, the active parent skill names it as 
 | Request | Load |
 |---|---|
 | New feature, bug fix, new repo, or `/harness` | `.agents/skills/harness/SKILL.md` only. Then load skills that file names. Do not start implementation first. |
+| Any of the above in no-person mode | `harness`, then `references/no-person-mode.md`. One confirmation listing every step before any write. |
 | What / how / explain / `/explain-it` | `.agents/skills/explain-it/SKILL.md` only. Does not start the feature loop. |
 | Coding inside an approved harness slice | `.agents/skills/ponytail/SKILL.md` (default **full**), plus sub-skills the active parent names (`implement-slice`, `review-slice`, …). |
 | User names a skill | That skill under `.agents/skills/<name>/SKILL.md`. |
@@ -40,4 +41,5 @@ Read the `SKILL.md` with the file-read tool and follow it. Tool names in Superpo
 - Call Linear, Jira, or GitHub issue APIs (v1 is file-ledger only)
 - Skip the PR-policy question on a full change, or the per-slice review gate on a small or full change
 - Implement or review a slice without loading `ponytail` / `ponytail-review`
+- Start no-person mode without the user's explicit yes to its one confirmation, or merge / discard / force-push in that mode
 - Follow `prompt.md` (historical stub only) or read `extras/` unless vendoring/authoring skills

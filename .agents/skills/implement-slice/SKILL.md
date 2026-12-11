@@ -38,4 +38,6 @@ Normative for harness coding. Wins over the TDD Iron Law when they conflict.
 
 5. **PRs:** follow `pr_policy` from `change.yml`. Do not merge unless the user asks.
 
+   No-person mode: split oversized commits instead of asking, and use a branch instead of a worktree (`references/no-person-mode.md`).
+
 6. Call `changes-ledger` to set the slice `status: review` and mark finished tasks `done`.

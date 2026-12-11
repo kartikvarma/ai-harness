@@ -13,6 +13,8 @@ Guide completion of development work by presenting clear options and handling ch
 
 **Announce at start:** "I'm using the finishing-a-development-branch skill to complete this work."
 
+**No-person mode:** verify tests, push the branch, open a PR, and stop. Do not present options, merge, discard, or clean up worktrees (`references/no-person-mode.md`).
+
 ## The Process
 
 ### Step 1: Verify Tests
