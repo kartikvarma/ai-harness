@@ -11,7 +11,7 @@ slices:
     interfaces: [skill-tdd]
     tasks: []
   - id: debugging
-    status: proposed
+    status: done
     interfaces: [skill-debugging]
     tasks: []
   - id: worktrees
