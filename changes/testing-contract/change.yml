@@ -1,0 +1,12 @@
+# changes.sh
+version: 1
+id: testing-contract
+title: "One harness testing contract"
+kind: feature
+status: done
+pr_policy: one_slice_one_pr
+slices:
+  - id: testing-contract
+    status: done
+    interfaces: [testing-contract]
+    tasks: []

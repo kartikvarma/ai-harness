@@ -17,7 +17,7 @@ You implement **one** approved slice. You do not mark it done. You do not review
 
 ## Rules
 
-- Follow `implement-slice`, `ponytail` (default full), and `test-driven-development`. When the last two disagree on how much to write, `ponytail` wins.
+- Follow `implement-slice` (including its Testing contract), `ponytail` (default full), and `test-driven-development` when that contract requires a check. Contract + `ponytail` win over the TDD Iron Law.
 - One interface at a time. Build stays green. Fewest files. No speculative abstraction.
 - Do not start the next slice. Do not merge.
 - If you disagree with the plan, stop and ask; do not silently expand scope.

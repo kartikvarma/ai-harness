@@ -5,6 +5,17 @@ description: Use when implementing any feature or bugfix, before writing impleme
 
 # Test-Driven Development (TDD)
 
+## Harness testing contract (wins first)
+
+When this pack’s harness is loaded, follow the Testing contract in `implement-slice` before the Iron Law below:
+
+1. Target project names a test command → one failing check per interface, then green. Never invent a runner.
+2. No test runner → one runnable self-check for non-trivial logic.
+3. Trivial one-liner, pure docs, or config-only → no test.
+4. No extra fixtures/factories/per-function suites unless the project already uses them for that kind of change.
+
+If the contract says no check is required, skip the rest of this skill. If it requires a check, use red-green-refactor below for that check only.
+
 ## Overview
 
 Write the test first. Watch it fail. Write minimal code to pass.
@@ -15,18 +26,11 @@ Write the test first. Watch it fail. Write minimal code to pass.
 
 ## When to Use
 
-**Always:**
-- New features
-- Bug fixes
-- Refactoring
-- Behavior changes
+**Under the harness:** only when the Testing contract requires a check.
 
-**Exceptions (ask your human partner):**
-- Throwaway prototypes
-- Generated code
-- Configuration files
-
-Thinking "skip TDD just this once"? Stop. That's rationalization.
+**Otherwise (skill used alone):**
+- New features, bug fixes, refactoring, behavior changes
+- Exceptions (ask): throwaway prototypes, generated code, configuration files
 
 ## The Iron Law
 
@@ -34,10 +38,12 @@ Thinking "skip TDD just this once"? Stop. That's rationalization.
 NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
 ```
 
-Write code before the test? Delete it. Start over.
+Under the harness, the Testing contract above overrides this law when they conflict.
 
-**No exceptions:**
-- Don't keep it as "reference"
+Write code before the test when a check is required? Delete it. Start over.
+
+**When a check is required:**
+- Don't keep prior code as "reference"
 - Don't "adapt" it while writing tests
 - Don't look at it
 - Delete means delete

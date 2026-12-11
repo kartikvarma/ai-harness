@@ -10,9 +10,18 @@ description: Use when implementing one approved vertical slice — interfaces, t
 One approved slice. Climb the ladder, then the smallest check, then the code. Keep the build green.
 
 **REQUIRED SUB-SKILL:** `ponytail` (default **full**). Read the slice and the code it touches, then stop at the first rung that holds. `ponytail` decides how much code exists.
-**REQUIRED SUB-SKILL:** `test-driven-development` for the order of work. When it disagrees with `ponytail` on how much to write, `ponytail` wins.
+**REQUIRED SUB-SKILL:** `test-driven-development` for red-green order when the Testing contract requires a check. When TDD disagrees with this contract or with `ponytail` on how much to write, this contract and `ponytail` win.
 If the host supports isolated worktrees, **REQUIRED SUB-SKILL:** `using-git-worktrees` (ask before creating).
 Implement in this session using the `agents/implementer.md` role. If the host can spawn, one child may implement. Inject `ponytail` into that child. That child does not review.
+
+## Testing contract
+
+Normative for harness coding. Wins over the TDD Iron Law when they conflict.
+
+1. Target project names a test command → one failing check per interface this slice owns, then implement until green. Never invent a runner.
+2. No test runner → one runnable self-check for non-trivial logic (branch, loop, parser, money/security path).
+3. Trivial one-liner, pure docs, or config-only → no test.
+4. No extra fixtures, factories, or per-function suites unless the project already uses them for that kind of change.
 
 ## Procedure
 
@@ -20,7 +29,7 @@ Implement in this session using the `agents/implementer.md` role. If the host ca
 
 2. For each interface the slice owns:
    - Write the contract `ponytail` still allows (types, signatures, HTTP schema, or module API). Skip a speculative interface and say so in one line.
-   - **Checks:** if the target project names a test command, write one failing check that locks this contract, watch it fail, then implement until it passes. No extra fixtures, factories, or per-function suites. If the project has no test runner, leave the one runnable self-check `ponytail` requires for non-trivial logic. A trivial one-liner needs no test.
+   - **Checks:** follow the Testing contract above.
    - Do not start the next interface until this one is green.
 
 3. **Build:** after each interface, run the project’s test/build command. If it fails, fix before continuing. Do not leave the main flow broken.
