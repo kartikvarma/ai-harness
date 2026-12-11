@@ -1,0 +1,36 @@
+# changes.sh
+version: 1
+id: shorten-skills
+title: "Shorten vendored harness skills"
+kind: feature
+status: in_progress
+pr_policy: one_slice_one_pr
+slices:
+  - id: tdd
+    status: done
+    interfaces: [skill-tdd]
+    tasks: []
+  - id: debugging
+    status: proposed
+    interfaces: [skill-debugging]
+    tasks: []
+  - id: worktrees
+    status: proposed
+    interfaces: [skill-worktrees]
+    tasks: []
+  - id: finishing
+    status: proposed
+    interfaces: [skill-finishing]
+    tasks: []
+  - id: brainstorming
+    status: proposed
+    interfaces: [skill-brainstorming]
+    tasks: []
+  - id: receiving-review
+    status: proposed
+    interfaces: [skill-receiving-review]
+    tasks: []
+  - id: verification
+    status: proposed
+    interfaces: [skill-verification]
+    tasks: []
