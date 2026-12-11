@@ -1,6 +1,6 @@
 ---
 name: harness
-description: Use when the user wants a new feature, a bug fix, or a new repository, or says /harness. Also use at the start of work in a multi-repo workspace.
+description: Use when the user wants a new feature, a bug fix, or a new repository, or says /harness or asks for no-person mode. Also use at the start of work in a multi-repo workspace.
 ---
 
 # Harness
@@ -8,6 +8,11 @@ description: Use when the user wants a new feature, a bug fix, or a new reposito
 ## Overview
 
 Product loop for features, bugs, and new repos. Name a tier, give the reason, and wait for one confirmation. On a small or full change, no implementation files, `changes/`, or `git init` before the design gate.
+
+## Modes
+
+- **Interactive** (default): every gate below waits for the user.
+- **No-person**: only when the user asks for it. Read `references/no-person-mode.md`, send its one confirmation (tier, every step that will run, gate defaults, stop conditions), and write nothing until the user says yes. After that, gates use the defaults in that file, and stop conditions return to the user. Never merge, discard, or force-push.
 
 ## Tier
 
