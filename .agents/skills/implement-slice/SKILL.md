@@ -10,9 +10,9 @@ description: Use when implementing one approved vertical slice — interfaces, t
 One approved slice. Climb the ladder, then the smallest check, then the code. Keep the build green.
 
 **REQUIRED SUB-SKILL:** `ponytail` (default **full**). Read the slice and the code it touches, then stop at the first rung that holds. `ponytail` decides how much code exists.
-**REQUIRED SUB-SKILL:** `test-driven-development` for red-green order when the Testing contract requires a check. When TDD disagrees with this contract or with `ponytail` on how much to write, this contract and `ponytail` win.
-If the host supports isolated worktrees, **REQUIRED SUB-SKILL:** `using-git-worktrees` (ask before creating).
-Implement in this session using the `agents/implementer.md` role. If the host can spawn, one child may implement. Inject `ponytail` into that child. That child does not review.
+**OPTIONAL SUB-SKILL:** `test-driven-development` — load only when the Testing contract requires a check (red-green order). When TDD disagrees with this contract or with `ponytail` on how much to write, this contract and `ponytail` win.
+**OPTIONAL SUB-SKILL:** `using-git-worktrees` — load only when creating an isolated worktree (ask first). Do not load it “just in case.”
+Implement in this session using the `agents/implementer.md` role. If the host can spawn, one child may implement. Inject `ponytail` into that child. That child does not review. See `harness` Load sets for the tier’s mandatory list.
 
 ## Testing contract
 
