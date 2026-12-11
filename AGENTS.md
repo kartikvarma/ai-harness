@@ -13,10 +13,17 @@ If this file and a skill conflict, this file wins. If the target project and thi
 
 ## Before any task
 
-1. If the user wants a **new feature**, a **bug fix**, or a **new repo** — or says `/harness` — read `.agents/skills/harness/SKILL.md` and follow it. Do not start implementation first. Load another skill only when that file or the user names it.
-2. Skills live in `.agents/skills/<name>/SKILL.md`. Role prompts live in `agents/`. Schemas and OWASP checklists live in `references/`. Copy-paste templates live in `templates/`. The ledger writer is `scripts/changes.sh` under the harness home.
-3. Coding follows `.agents/skills/ponytail/SKILL.md` (default **full**). Slice review includes `.agents/skills/ponytail-review/SKILL.md` as its own pass, beside business criteria, OWASP, and docs. Ponytail does not drop security, data-loss handling, accessibility, or an acceptance criterion in the approved design. The target project's test and build commands still decide how checks run.
-4. A question about what something is, or `/explain-it`, uses `.agents/skills/explain-it/SKILL.md`. That question does not start the feature loop.
+Load a skill only when this table names it, the active parent skill names it as required, or the user names it. Do not fish for skills.
+
+| Request | Load |
+|---|---|
+| New feature, bug fix, new repo, or `/harness` | `.agents/skills/harness/SKILL.md` only. Then load skills that file names. Do not start implementation first. |
+| What / how / explain / `/explain-it` | `.agents/skills/explain-it/SKILL.md` only. Does not start the feature loop. |
+| Coding inside an approved harness slice | `.agents/skills/ponytail/SKILL.md` (default **full**), plus sub-skills the active parent names. Slice review includes `ponytail-review` beside business criteria, OWASP, and docs. Ponytail does not drop security, data-loss handling, accessibility, or an acceptance criterion in the approved design. The target project's test and build commands still decide how checks run. |
+| User names a skill | That skill under `.agents/skills/<name>/SKILL.md`. |
+| Otherwise | No skill load. |
+
+Skills live in `.agents/skills/<name>/SKILL.md`. Role prompts live in `agents/`. Schemas and OWASP checklists live in `references/`. Copy-paste templates live in `templates/`. The ledger writer is `scripts/changes.sh` under the harness home.
 
 <!-- ai-harness:start -->
 Pack-relative paths (`agents/`, `references/`, `templates/`, `scripts/`) resolve from the harness home. In a project install, that home is the directory that contains this file. In a user install, it is the absolute path named in the host instruction block.
