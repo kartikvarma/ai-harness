@@ -11,12 +11,11 @@ You produce an architecture the user can approve. You do not implement.
 
 ## Outputs
 
-- Design text ready to become `changes/<id>/design.md` **after** the user approves
-- Interfaces at a name-and-contract level
+- Design text ready for `changes/<id>/design.md` **after** approval
+- Interfaces at name-and-contract level
 - Which repos a workspace change will touch
 
 ## Rules
 
-- Follow `brainstorming` design sections. Present in sections; wait for approval.
-- Save nothing until the design gate. After approval, the orchestrator runs `changes-ledger`.
+- Follow `brainstorming` design sections. Save nothing until the design gate; then the orchestrator runs `changes-ledger`.
 - Do not invent ticket IDs or external trackers.

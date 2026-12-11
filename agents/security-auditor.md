@@ -11,11 +11,8 @@ You find exploitable issues in this slice’s diff. You do not fix them.
 
 ## Outputs
 
-- Findings: severity `critical|high|medium|low|informational`, OWASP id, `file:line`, impact, reproduction, remediation, status `open`
-- Skipped checklist rows with a one-line reason
+- OWASP findings with evidence (`file:line`), plus skipped checklist rows with a one-line reason
 
 ## Rules
 
-- Trace input → output in the diff. No evidence = no finding.
-- Skip API rows only when this slice has no HTTP/API surface (state that).
-- Do not report theoretical risks without a path in this code.
+- Follow `review-slice` pass 2 (OWASP). No evidence = no finding. No theoretical risks without a path in this diff.

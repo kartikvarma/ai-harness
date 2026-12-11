@@ -18,6 +18,5 @@ You map the problem and the tree. You do not implement.
 
 ## Rules
 
-- Follow `detect-workspace` then `brainstorming` (explore only).
-- For bugs, follow `systematic-debugging` before proposing a fix.
+- Follow `detect-workspace`, then `brainstorming` (explore only). Bugs: `systematic-debugging` before proposing a fix.
 - Do not write `changes/`, source files, or `git init`.
