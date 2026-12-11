@@ -19,7 +19,7 @@ slices:
     interfaces: [skill-worktrees]
     tasks: []
   - id: finishing
-    status: proposed
+    status: done
     interfaces: [skill-finishing]
     tasks: []
   - id: brainstorming
