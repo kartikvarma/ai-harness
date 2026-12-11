@@ -3,7 +3,7 @@ version: 1
 id: shorten-skills
 title: "Shorten vendored harness skills"
 kind: feature
-status: in_progress
+status: done
 pr_policy: one_slice_one_pr
 slices:
   - id: tdd
@@ -31,6 +31,6 @@ slices:
     interfaces: [skill-receiving-review]
     tasks: []
   - id: verification
-    status: proposed
+    status: done
     interfaces: [skill-verification]
     tasks: []
